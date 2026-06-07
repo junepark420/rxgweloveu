@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ENTER OR LEAVE?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=ZCOOL+KuaiLe&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <audio id="backgroundMusic" src="assets/love-wins-all.mp3" loop preload="auto"></audio>
+    <main id="app">
+      <section class="screen gate-screen is-active" data-screen="gate" aria-label="入口">
+        <p class="landscape-tip">推荐横屏</p>
+        <div class="cover-stars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="scrapbook-decor gate-decor" aria-hidden="true">
+          <figure class="clean-sticker gate-nav"><img src="assets/sticker-nav.png" alt="" /></figure>
+          <figure class="clean-sticker gate-moon"><img src="assets/sticker-moonbeam.png" alt="" /></figure>
+          <figure class="clean-sticker gate-cat"><img src="assets/sticker-cat-plush.png" alt="" /></figure>
+          <figure class="clean-sticker gate-panda"><img src="assets/sticker-panda.png" alt="" /></figure>
+          <figure class="clean-sticker gate-wing"><img src="assets/sticker-wing.png" alt="" /></figure>
+        </div>
+        <div class="gate-collage" aria-hidden="true">
+          <span class="badge b1">0607</span>
+          <span class="badge b2">BIRTHDAY🎉</span>
+          <span class="badge b3">ESTRE</span>
+        </div>
+        <div class="pixel-shell">
+          <div class="window-bar" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <strong>estre.exe</strong>
+          </div>
+          <p class="tiny-label">BIRTHDAY BLIND BOX</p>
+          <h1>ENTER OR LEAVE?</h1>
+          <div class="gate-actions">
+            <button class="pixel-button" data-action="enter">ENTER</button>
+            <button class="pixel-button or-button" data-action="or">OR</button>
+            <button class="pixel-button" data-action="leave">LEAVE</button>
+          </div>
+          <form class="password-panel" id="passwordForm" aria-label="keyword password">
+            <label for="keywordInput">KEYWORD</label>
+            <div class="password-row">
+              <input
+                id="keywordInput"
+                type="password"
+                inputmode="numeric"
+                maxlength="4"
+                placeholder="----"
+                autocomplete="off"
+              />
+              <button class="pixel-button small" type="submit">OK</button>
+            </div>
+            <p class="password-message" id="passwordMessage" role="status"></p>
+          </form>
+        </div>
+
+        <div class="cat-pop" id="catPop" aria-live="polite">
+          <img class="cat-photo pleading-photo" src="assets/pleading-cat.jpeg" alt="撒娇小猫" />
+          <p>不许走嘛，陪我抽完盲盒好不好？</p>
+        </div>
+      </section>
+
+      <section class="screen loading-screen" data-screen="loading" aria-label="加载">
+        <div class="scrapbook-decor loading-decor" aria-hidden="true">
+          <figure class="clean-sticker loading-panda"><img src="assets/sticker-panda.png" alt="" /></figure>
+          <figure class="clean-sticker loading-wing"><img src="assets/sticker-wing.png" alt="" /></figure>
+          <figure class="clean-sticker loading-cat"><img src="assets/sticker-cat-plush.png" alt="" /></figure>
+          <figure class="clean-sticker loading-moon"><img src="assets/sticker-moonbeam.png" alt="" /></figure>
+        </div>
+        <div class="loading-marquee" aria-hidden="true">
+          <span>now loading: birthday.zip ♡ now loading: kpop room ♡ now loading: butterfly mode ♡</span>
+        </div>
+        <div class="loader-card">
+          <div class="window-bar light" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <strong>loading.gif</strong>
+          </div>
+          <div class="heart-loader">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <h2>LOADING LOVE...</h2>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <p id="loadingText">正在布置生日房间</p>
+        </div>
+      </section>
+
+      <section class="screen room-screen" data-screen="room" aria-label="正片">
+        <div class="room-bg" aria-hidden="true"></div>
+        <div class="sparkle-field" aria-hidden="true"></div>
+        <div class="scrapbook-decor room-decor" aria-hidden="true">
+          <figure class="clean-sticker room-tamagotchi"><img src="assets/sticker-tamagotchi.png" alt="" /></figure>
+          <figure class="clean-sticker room-console"><img src="assets/sticker-console.png" alt="" /></figure>
+          <figure class="clean-sticker room-anime"><img src="assets/sticker-anime-card.png" alt="" /></figure>
+          <figure class="clean-sticker room-about"><img src="assets/sticker-about.png" alt="" /></figure>
+          <figure class="clean-sticker room-nav"><img src="assets/sticker-nav.png" alt="" /></figure>
+          <figure class="clean-sticker room-panda"><img src="assets/sticker-panda.png" alt="" /></figure>
+        </div>
+        <aside class="desk-panel left-panel" aria-hidden="true">
+          <div class="mini-title">today's board</div>
+          <div class="mini-row">listening to: Love wins all</div>
+          <div class="mini-row">mood: birthday</div>
+          <div class="mini-buttons">
+            <span>love</span><span>cake</span><span>idol</span>
+          </div>
+        </aside>
+        <aside class="desk-panel right-panel" aria-hidden="true">
+          <div class="mini-title">stickers</div>
+          <div class="stamp-grid">
+            <span>♡</span><span>✦</span><span>🦋</span><span>🎧</span>
+          </div>
+          <div class="mini-row">gacha ready</div>
+        </aside>
+        <div class="room-ui">
+          <div class="birthday-webbar" aria-hidden="true">
+            <span>happy birthday estre</span>
+            <span>0607</span>
+            <span>from zoe</span>
+          </div>
+          <div class="counter">
+            <span>COLLECTED</span>
+            <strong id="collectCount">0/4</strong>
+          </div>
+          <div class="cake-stage" id="cakeStage">
+            <div class="cake-note">生日快乐，吹蜡烛吧！</div>
+            <div class="birthday-cake" id="birthdayCake" aria-label="生日蛋糕">
+              <div class="candles" aria-hidden="true">
+                <button class="candle" type="button" aria-label="点灭蜡烛"><i></i></button>
+                <button class="candle" type="button" aria-label="点灭蜡烛"><i></i></button>
+                <button class="candle" type="button" aria-label="点灭蜡烛"><i></i></button>
+              </div>
+              <div class="cake-top"></div>
+              <div class="cake-layer middle"></div>
+              <div class="cake-layer bottom"></div>
+              <div class="cake-plate"></div>
+            </div>
+            <button class="mic-button" id="micButton" aria-label="打开话筒吹蜡烛">🎙</button>
+            <p class="mic-status" id="micStatus">点开话筒，然后轻轻“呼”一下</p>
+            <button class="manual-tip" id="manualBlowButton" type="button">吹不灭？手动吹灭蜡烛</button>
+            <div class="butler-cat" id="butlerCat" aria-hidden="true">
+              <img class="cat-photo butler-photo" src="assets/butler-cat.jpeg" alt="" />
+              <span class="apron"></span>
+            </div>
+          </div>
+          <div class="machine-wrap">
+            <div class="gacha-machine" aria-label="黄色扭蛋机">
+              <div class="machine-top">
+                <div class="capsule c1"></div>
+                <div class="capsule c2"></div>
+                <div class="capsule c3"></div>
+                <div class="capsule c4"></div>
+                <div class="capsule c5"></div>
+                <div class="capsule c6"></div>
+                <div class="glass-shine"></div>
+              </div>
+              <div class="machine-body">
+                <div class="turn-knob"></div>
+                <div class="slot"></div>
+                <div class="tray">
+                  <div class="falling-egg" id="fallingEgg"></div>
+                </div>
+              </div>
+              <div class="machine-base"></div>
+            </div>
+            <button class="draw-button" id="drawButton">抽蛋</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal" id="cardModal" aria-hidden="true">
+      <div class="card-page" role="dialog" aria-label="生日贺卡">
+        <div class="window-bar card-bar" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <strong>birthday-card.html</strong>
+        </div>
+        <button class="card-ack-button" data-close aria-label="知道啦，继续抽蛋">知道啦</button>
+        <div class="card-stickers" aria-hidden="true">✦ ♡ ✧</div>
+        <h2>祝亲爱的 Estre 宝宝生日快乐🎂！！！</h2>
+        <p>永远保持小蝴蝶的纯真和可爱💗</p>
+      </div>
+    </div>
+
+    <div class="modal" id="videoModal" aria-hidden="true">
+      <div class="video-page" role="dialog" aria-label="舞蹈视频">
+        <button class="close-button" data-close aria-label="关闭">×</button>
+        <div class="video-frame">
+          <video id="danceVideo" controls playsinline preload="auto" data-src="assets/skz生贺.mp4"></video>
+          <div class="video-placeholder" id="dancePlaceholder">
+            <span>STRAY KIDS</span>
+            <strong>BIRTHDAY CLIP</strong>
+            <small>生日视频正在准备中</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="wishModal" aria-hidden="true">
+      <div class="wish-page" role="dialog" aria-label="生日祝福片段">
+        <button class="close-button" data-close aria-label="关闭">×</button>
+        <div class="idol-screen">
+          <video id="wishVideo" controls playsinline preload="auto" data-src="assets/安宥真生贺.mp4"></video>
+          <div class="wish-placeholder" id="wishPlaceholder">
+            <p>AN YUJIN</p>
+            <h2>Happy Birthday, Estre!</h2>
+            <span>生日祝福视频正在准备中</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="celebration" id="celebration" aria-hidden="true"></div>
+
+    <div class="modal" id="finalModal" aria-hidden="true">
+      <div class="final-page" role="dialog" aria-label="集齐提示">
+        <button class="close-button" id="restartButton" aria-label="关闭">×</button>
+        <div class="final-badges" aria-hidden="true">
+          <span>100%</span><span>complete</span><span>love.zip</span>
+        </div>
+        <h2>感谢您参与抽蛋</h2>
+        <p>盲盒已集齐 100%</p>
+        <strong>from：爱你的 Zoé❤️</strong>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
